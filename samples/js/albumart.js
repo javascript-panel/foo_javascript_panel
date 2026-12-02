@@ -30,7 +30,7 @@ class AlbumArt {
 			id : new Property('2K3.ARTREADER.ID', 0),
 			double_click_mode : new Property('2K3.ARTREADER.DOUBLE.CLICK.MODE', 1), // 0 external viewer 1 fb2k viewer 2 explorer
 			mode : new Property('2K3.ARTREADER.MODE', 0), // 0 default, 1 custom
-			edit : new Property('2K3.ARTREADER.EDIT', 'front_default\r\ndisc_default\r\nartist_default\r\nfront_stub\r\n'),
+			edit : new Property('2K3.ARTREADER.EDIT', 'front_default\r\nartist_default\r\nfront_stub\r\n'),
 		};
 	}
 
