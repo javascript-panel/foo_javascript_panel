@@ -19,6 +19,7 @@ class AlbumArt {
 		this.custom_id = -1;
 		this.custom_type = -1;
 		this.help_text = utils.ReadUTF8(Paths.text + 'albumart_help');
+		this.default_order = utils.ReadUTF8(Paths.text + 'albumart_order');
 
 		this.bitmap = {
 			normal : null,
@@ -30,7 +31,7 @@ class AlbumArt {
 			id : new Property('2K3.ARTREADER.ID', 0),
 			double_click_mode : new Property('2K3.ARTREADER.DOUBLE.CLICK.MODE', 1), // 0 external viewer 1 fb2k viewer 2 explorer
 			mode : new Property('2K3.ARTREADER.MODE', 0), // 0 default, 1 custom
-			edit : new Property('2K3.ARTREADER.EDIT', 'front_default\r\nartist_default\r\nfront_stub\r\n'),
+			order : new Property('2K3.ARTREADER.ORDER', this.default_order),
 		};
 	}
 
@@ -196,9 +197,9 @@ class AlbumArt {
 			break;
 		case 1030:
 			try {
-				let tmp = utils.TextBox('Enter image types here. Each one will be checked in order until a valid image is found. See Help.', window.Name, this.properties.edit.value, this.help_text);
-				if (tmp != this.properties.edit.value) {
-					this.properties.edit.value = tmp;
+				let tmp = utils.TextBox('Enter image types here. Each one will be checked in order until a valid image is found. See Help.', window.Name, this.properties.order.value, this.help_text);
+				if (tmp != this.properties.order.value) {
+					this.properties.order.value = tmp;
 					this.refresh();
 				}
 			} catch (e) {}
@@ -232,7 +233,7 @@ class AlbumArt {
 			if (this.properties.mode.value == 0) {
 				img = panel.metadb.GetAlbumArt(this.properties.id.value);
 			} else {
-				_.forEach(StringToArray(this.properties.edit.value, CRLF), item => {
+				_.forEach(StringToArray(this.properties.order.value, CRLF), item => {
 					const id_type = StringToArray(item, '_');
 					if (id_type.length == 2) {
 						const id = this.ids.indexOf(id_type[0]);
