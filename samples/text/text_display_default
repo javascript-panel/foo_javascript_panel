@@ -1,0 +1,15 @@
+$font(Segoe UI,24,700)
+[%title%$crlf()]
+
+$if(%country%,
+$font(Noto Color Emoji,18)
+$country_flag($meta(country,0))$char(8201)
+$ifgreater($meta_num(country),1,$country_flag($meta(country,1))$char(8201),)
+,)
+
+$font(Segoe UI,18)
+[%artist%$crlf()]
+$font(Segoe UI,14)
+[%album% '('%date%')'$crlf()]
+$font(Segoe UI,10)
+[%__bitrate% kbps %codec% [%codec_profile% ][%__tool% ][%__tagtype%]]
