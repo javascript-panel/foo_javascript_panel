@@ -140,7 +140,7 @@ class ListenBrainz extends ListBase {
 	rbtn_up_done (idx) {
 		switch (idx) {
 		case 1100:
-			var token = utils.InputBox(window.Name, 'Enter your ListenBrainz token', this.token);
+			const token = utils.InputBox(window.Name, 'Enter your ListenBrainz token', this.token);
 
 			if (token != this.token) {
 				this.token = token;
