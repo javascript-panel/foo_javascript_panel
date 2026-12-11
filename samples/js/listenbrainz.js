@@ -71,8 +71,8 @@ class ListenBrainz extends ListBase {
 		default:
 			let item = this.data[this.index];
 
-			if (x > this.x && x < this.x + Math.min(item.width, this.w) && typeof item.url == 'string') {
-				utils.Run(item.url);
+			if (x > this.x && x < this.x + Math.min(item.Width, this.w) && typeof item.Url == 'string') {
+				utils.Run(item.Url);
 			}
 			break;
 		}
@@ -98,9 +98,9 @@ class ListenBrainz extends ListBase {
 		default:
 			let item = this.data[this.index];
 
-			if (x > this.x && x < this.x + Math.min(item.width, this.w) && typeof item.url == 'string') {
+			if (x > this.x && x < this.x + Math.min(item.Width, this.w) && typeof item.Url == 'string') {
 				window.SetCursor(IDC_HAND);
-				TT(item.url);
+				TT(item.Url);
 			} else {
 				TT('');
 			}
@@ -120,7 +120,7 @@ class ListenBrainz extends ListBase {
 			return;
 
 		for (let i = 0; i < Math.min(this.count, this.rows); i++) {
-			gr.WriteTextSimple(this.data[i + this.offset].name, panel.fonts.normal, panel.colours.text,
+			gr.WriteTextSimple(this.data[i + this.offset].Name, panel.fonts.normal, panel.colours.text,
 				this.x, this.y + Scale(12) + (i * panel.row_height), this.w, panel.row_height,
 				DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_PARAGRAPH_ALIGNMENT_CENTER, DWRITE_WORD_WRAPPING_NO_WRAP, DWRITE_TRIMMING_GRANULARITY_CHARACTER
 			);
@@ -192,9 +192,9 @@ class ListenBrainz extends ListBase {
 			if (utils.IsFile(this.filename)) {
 				this.data = JsonParseFile(this.filename).map(item => {
 					return {
-						name : item.name,
-						width : item.name.calc_width(panel.fonts.normal),
-						url : 'https://musicbrainz.org/artist/' + item.artist_mbid
+						Name : item.name,
+						Width : item.name.calc_width(panel.fonts.normal),
+						Url : 'https://musicbrainz.org/artist/' + item.artist_mbid
 					};
 				});
 
