@@ -14,7 +14,7 @@ function on_output_device_changed() {
 }
 
 function update_text() {
-	const arr = JSON.parse(playback.GetOutputDevices());
+	const arr = playback.GetOutputDevices();
 
 	g_text = _(arr)
 		.filter('Active')
