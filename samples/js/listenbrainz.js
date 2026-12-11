@@ -198,7 +198,7 @@ class ListenBrainz extends ListBase {
 					};
 				});
 
-				if (FileExpired(this.filename, ONE_DAY)) {
+				if (FileExpired(this.filename, ONE_WEEK)) {
 					this.get();
 				}
 			} else {

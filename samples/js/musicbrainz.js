@@ -269,7 +269,7 @@ class MusicBrainz extends ListBase {
 
 					this.data.pop();
 
-					if (FileExpired(this.filename, ONE_DAY)) {
+					if (FileExpired(this.filename, ONE_WEEK)) {
 						this.get();
 					}
 				} else {
@@ -301,7 +301,7 @@ class MusicBrainz extends ListBase {
 						width : url.calc_width(panel.fonts.normal)
 					});
 
-					if (FileExpired(this.filename, ONE_DAY)) {
+					if (FileExpired(this.filename, ONE_WEEK)) {
 						this.get();
 					}
 				} else {

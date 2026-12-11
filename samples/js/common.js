@@ -343,7 +343,7 @@ const TT = value => {
 }
 
 const CRLF = '\r\n';
-const ONE_DAY = 86400;
+const ONE_WEEK = 60 * 60 * 24 * 7;
 const DEFAULT_ARTIST = '$meta(artist,0)';
 const N = window.Name + ':';
 const LM = Scale(5);
