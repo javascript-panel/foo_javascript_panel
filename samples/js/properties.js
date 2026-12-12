@@ -72,16 +72,14 @@ class Properties extends ListBase {
 	}
 
 	add_other_info () {
-		let tmp = JSON.parse(fb.CreateHandleList(panel.metadb).GetOtherInfo());
+		const first_section_names = ['Location', 'General'];
+		const obj = fb.CreateHandleList(panel.metadb).GetOtherInfo();
 
-		['Location', 'General'].forEach(item => {
-			this.add_section(tmp[item], item);
-		});
+		first_section_names.forEach(first_section_name => this.add_section(obj[first_section_name], first_section_name));
 
-		_.forEach(tmp, (item, i) => {
-			if (i != 'General' && i != 'Location') {
-				this.add_section(item, i);
-			}
+		_.forEach(obj, (section, name) => {
+			if (!first_section_names.includes(name))
+				this.add_section(section, name);
 		});
 	}
 
