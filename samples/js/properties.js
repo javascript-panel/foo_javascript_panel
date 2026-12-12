@@ -72,7 +72,7 @@ class Properties extends ListBase {
 	}
 
 	add_other_info () {
-		let tmp = JSON.parse(fb.CreateHandleList(panel.metadb).GetOtherInfo());
+		let tmp = fb.CreateHandleList(panel.metadb).GetOtherInfo();
 
 		['Location', 'General'].forEach(item => {
 			this.add_section(tmp[item], item);
