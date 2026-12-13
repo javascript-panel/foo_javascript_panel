@@ -1024,7 +1024,7 @@ function oBrowser() {
 			this.repaint();
 			break;
 		case 13:
-			var tmp = utils.InputBox("Enter the full path to an image.", window.Name, ppt.wallpaperpath);
+			var tmp = InputBox("Enter the full path to an image.", ppt.wallpaperpath);
 			if (tmp != ppt.wallpaperpath) {
 				ppt.wallpaperpath = tmp;
 				window.SetProperty("SMOOTH.WALLPAPER.PATH", ppt.wallpaperpath);

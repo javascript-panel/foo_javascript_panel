@@ -227,7 +227,7 @@ class TextDisplay {
 			this.refresh(true);
 			break;
 		case 1230:
-			const colour = utils.InputBox('Enter a margin here. It will be ignored if Album Art is enabled.', window.Name, this.properties.margin.value);
+			const colour = InputBox('Enter a margin here. It will be ignored if Album Art is enabled.', this.properties.margin.value);
 
 			if (colour != this.properties.margin.value) {
 				this.properties.margin.value = colour;

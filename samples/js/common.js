@@ -272,6 +272,14 @@ const Help = (x, y, flags = 0) => {
 	return true;
 }
 
+const InputBox = (prompt, default_value) => {
+	try {
+		return utils.InputBox(prompt, window.Name, default_value);
+	} catch (e) {
+		return default_value;
+	}
+}
+
 const IsUUID = value => {
 	const re = /^[0-9a-f]{8}-[0-9a-f]{4}-[345][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 	return re.test(value);

@@ -616,7 +616,8 @@ function oBrowser() {
 			window.SetProperty("SMOOTH.SENDTO.PLAYLIST.PLAY", ppt.sendto_playlist_play);
 			break;
 		case 1002:
-			var tmp = utils.InputBox("Enter default playlist name", window.Name, ppt.sendto_playlist);
+			var tmp = InputBox("Enter default playlist name", ppt.sendto_playlist);
+
 			if (tmp.length && tmp != ppt.sendto_playlist) {
 				ppt.sendto_playlist = tmp;
 				window.SetProperty("SMOOTH.SENDTO.PLAYLIST", ppt.sendto_playlist);
@@ -741,7 +742,7 @@ function oBrowser() {
 			break;
 		case 33:
 			var obj = group_objects[ppt.tagMode];
-			var tmp = utils.InputBox('Enter sort pattern for "' + obj.name + '"', window.Name, obj.sort_tf);
+			var tmp = InputBox('Enter sort pattern for "' + obj.name + '"', obj.sort_tf);
 			if (tmp != obj.sort_tf) {
 				obj.sort_tf = tmp;
 				window.SetProperty(obj.sort_property, obj.sort_tf);

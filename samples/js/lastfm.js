@@ -83,7 +83,7 @@ class LastFm {
 	}
 
 	update_api_key () {
-		const api_key = utils.InputBox('Enter your Last.fm API key', window.Name, this.api_key);
+		const api_key = InputBox('Enter your Last.fm API key', this.api_key);
 
 		if (api_key != this.api_key) {
 			this.api_key = api_key;
@@ -92,7 +92,7 @@ class LastFm {
 	}
 
 	update_username () {
-		const username = utils.InputBox('Enter your Last.fm username', window.Name, this.username);
+		const username = InputBox('Enter your Last.fm username', this.username);
 
 		if (username != this.username) {
 			this.username = username;
