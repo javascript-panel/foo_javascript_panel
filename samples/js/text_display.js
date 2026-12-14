@@ -227,10 +227,10 @@ class TextDisplay {
 			this.refresh(true);
 			break;
 		case 1230:
-			const colour = InputBox('Enter a margin here. It will be ignored if Album Art is enabled.', this.properties.margin.value);
+			let margin = parseInt(InputBox('Enter a margin here. It will be ignored if Album Art is enabled.', this.properties.margin.value));
 
-			if (colour != this.properties.margin.value) {
-				this.properties.margin.value = colour;
+			if (!isNaN(margin) && margin != this.properties.margin.value) {
+				this.properties.margin.value = margin;
 				this.size();
 			}
 
