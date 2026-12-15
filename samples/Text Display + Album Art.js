@@ -52,6 +52,7 @@ function on_mouse_lbtn_dblclk(x, y) {
 
 function on_mouse_move(x, y) {
 	albumart.move(x, y);
+	text.move(x, y);
 }
 
 function on_mouse_rbtn_up(x, y) {

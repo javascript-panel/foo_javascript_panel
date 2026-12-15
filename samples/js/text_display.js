@@ -86,6 +86,11 @@ class TextDisplay {
 	}
 
 // callbacks begin
+	move (x, y) {
+		this.mx = x;
+		this.my = y;
+	}
+
 	playback_time () {
 		if (this.properties.per_second.enabled)
 			this.refresh();

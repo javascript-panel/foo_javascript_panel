@@ -101,6 +101,7 @@ function on_mouse_move(x, y) {
 		return;
 
 	buttons.move(x, y);
+	text.move(x, y);
 }
 
 function on_mouse_rbtn_up(x, y) {

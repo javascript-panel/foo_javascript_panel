@@ -39,6 +39,10 @@ function on_metadb_changed(handles, fromhook) {
 	text.refresh();
 }
 
+function on_mouse_move(x, y) {
+	text.move(x, y);
+}
+
 function on_mouse_rbtn_up(x, y) {
 	return panel.rbtn_up(x, y, text);
 }
