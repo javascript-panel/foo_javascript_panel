@@ -1,13 +1,19 @@
 'use strict';
 
 class TextDisplay {
-	constructor (x, y, w, h, buttons) {
+	static Mode = {
+		TextOnly : 0,
+		TextAlbumArt : 1,
+		TextAlbumArtButtons : 2,
+	};
+
+	constructor (mode, x = 0, y = 0, w = 0, h = 0) {
 		panel.display_objects.push(this);
+		this.mode = mode;
 		this.x = x;
 		this.y = y;
 		this.w = w;
 		this.h = h;
-		this.buttons = buttons;
 		this.default_colour = 0;
 		this.text_layout = null;
 		this.text_height = 0;
@@ -15,38 +21,25 @@ class TextDisplay {
 		this.my = 0;
 		this.offset = 0;
 		this.text = '';
+		this.text_display_default = utils.ReadUTF8(Paths.text + 'text_display_default')
 		this.help_url = 'https://javascript-panel.github.io/guides/font-rgb/';
 
 		this.properties = {
-			text_tf : new Property('2K3.DISPLAY.TF', ''),
+			text_tf : new Property('2K3.DISPLAY.TF', this.text_display_default),
 			text_align : new Property('2K3.DISPLAY.TEXT_ALIGN', 2),
 			paragraph_align : new Property('2K3.DISPLAY.PARAGRAPH_ALIGN', 2),
 			per_second : new Property('2K3.DISPLAY.PER.SECOND', false),
-			albumart : new Property('2K3.DISPLAY.ALBUMART', true),
-			albumart_blur : new Property('2K3.DISPLAY.ALBUMART.BLUR', true),
-			layout : new Property('2K3.DISPLAY.LAYOUT', 0), // 0 text only, 1 album art top text bottom 2 album art left text right
+			layout : new Property('2K3.DISPLAY.LAYOUT', 0), // 0 album art top text bottom 1 album art left text right
 			margin : new Property('2K3.DISPLAY.MARGIN', 6),
 		};
 
-		if (this.properties.text_tf.value.empty()) {
-			this.properties.text_tf.value = utils.ReadUTF8(Paths.text + 'text_display_default');
-		}
-
-		if (this.buttons) {
-			this.properties.layout.value = 1;
-			this.properties.albumart.enabled = true;
-			this.properties.albumart_blur.enabled = true;
-		}
-
-		if (this.properties.albumart.enabled) {
-			panel.custom_background = false;
-		}
+		if (this.mode == TextDisplay.Mode.TextAlbumArtButtons)
+			this.properties.layout.value = 0;
 	}
 
 	clear_layout () {
-		if (this.text_layout) {
+		if (this.text_layout)
 			this.text_layout = null;
-		}
 
 		this.text = '';
 	}
@@ -56,7 +49,7 @@ class TextDisplay {
 	}
 
 	refresh (force) {
-		this.default_colour = this.properties.albumart.enabled ? RGB(240, 240, 240) : panel.colours.text;
+		this.default_colour = this.mode == TextDisplay.Mode.TextOnly ? panel.colours.text : RGB(240, 240, 240);
 
 		let tmp = '';
 		let tfo = panel.get_tfo(this.properties.text_tf.value);
@@ -64,18 +57,16 @@ class TextDisplay {
 		if (panel.prefer_playing()) {
 			let loc = plman.GetPlayingItemLocation();
 
-			if (loc.IsValid) {
+			if (loc.IsValid)
 				tmp = plman.FormatTitle(tfo, loc.PlaylistIndex, loc.PlaylistItemIndex);
-			} else {
+			else
 				tmp = playback.FormatTitle(tfo);
-			}
 		} else {
 			const PlaylistIndex = plman.ActivePlaylist;
 			const PlaylistItemIndex = plman.GetPlaylistFocusItemIndex(PlaylistIndex);
 
-			if (PlaylistItemIndex > -1) {
+			if (PlaylistItemIndex > -1)
 				tmp = plman.FormatTitle(tfo, PlaylistIndex, PlaylistItemIndex);
-			}
 		}
 
 		if (force || tmp != this.text) {
@@ -83,11 +74,10 @@ class TextDisplay {
 			this.text = tmp;
 
 			if (this.text.length) {
-				if (this.properties.layout.value == 1) {
-					this.text_layout = utils.CreateTextLayout(this.text, panel.fonts.normal, 2, 0);
-				} else {
+				if (this.mode == TextDisplay.Mode.TextOnly || this.properties.layout.value == 1)
 					this.text_layout = utils.CreateTextLayout(this.text, panel.fonts.normal, this.properties.text_align.value, this.properties.paragraph_align.value);
-				}
+				else
+					this.text_layout = utils.CreateTextLayout(this.text, panel.fonts.normal, 2, 0);
 			}
 		}
 
@@ -96,62 +86,33 @@ class TextDisplay {
 	}
 
 // callbacks begin
-	move (x, y) {
-		this.mx = x;
-		this.my = y;
-		window.SetCursor(IDC_ARROW);
-		return this.containsXY(x, y);
-	}
-
 	playback_time () {
-		if (this.properties.per_second.enabled) {
+		if (this.properties.per_second.enabled)
 			this.refresh();
-		}
 	}
 
 	paint (gr) {
-		if (this.properties.albumart.enabled) {
-			if (this.properties.albumart_blur.enabled) {
-				DrawImage(gr, albumart.bitmap.blur, 0, 0, panel.w, panel.h, fit.crop);
-				DrawOverlay(gr, 0, 0, panel.w, panel.h, 120);
-			} else {
-				DrawImage(gr, albumart.bitmap.normal, 0, 0, panel.w, panel.h, fit.crop);
-				DrawOverlay(gr, 0, 0, panel.w, panel.h, 160);
-			}
-		}
-
-		if (this.properties.layout.value > 0) {
-			const border = this.properties.albumart.enabled ? RGB(150, 150, 150) : panel.colours.text;
-			DrawImage(gr, albumart.bitmap.normal, albumart.x, albumart.y, albumart.w, albumart.h, albumart.properties.fit.value, 1.0, border);
-		}
-
-		if (this.text_layout) {
+		if (this.text_layout)
 			gr.WriteTextLayout(this.text_layout, this.default_colour, this.x, this.y, this.w, this.h, this.offset);
-		}
 	}
 
 	rbtn_up (x, y) {
-		if (this.properties.layout.value > 0) {
+		if (this.properties.layout.value > 0)
 			panel.m.AppendMenuItem(MF_GRAYED, 0, 'Text display options');
-		}
 
 		panel.m.AppendMenuItem(MF_STRING, 1200, 'Custom text...');
 		panel.m.AppendMenuItem(CheckMenuIf(this.properties.per_second.enabled), 1201, 'Per-second updates');
 		panel.m.AppendMenuSeparator();
 
-		if (!this.buttons) {
-			panel.m.AppendMenuItem(MF_GRAYED, 1203, 'Layout');
-			panel.m.AppendMenuItem(MF_STRING, 1204, 'Text only');
-			panel.m.AppendMenuItem(MF_STRING, 1205, 'Album Art top, Text bottom');
-			panel.m.AppendMenuItem(MF_STRING, 1206, 'Album Art left, Text right');
-			panel.m.CheckMenuRadioItem(1204, 1206, this.properties.layout.value + 1204);
-			panel.m.AppendMenuSeparator();
-			panel.m.AppendMenuItem(CheckMenuIf(this.properties.albumart.enabled), 1207, 'Album art background');
-			panel.m.AppendMenuItem(GetMenuFlags(this.properties.albumart.enabled, this.properties.albumart_blur.enabled), 1208, 'Enable blur effect');
+		if (this.mode == TextDisplay.Mode.TextAlbumArt) {
+			panel.m.AppendMenuItem(MF_GRAYED, 1202, 'Layout');
+			panel.m.AppendMenuItem(MF_STRING, 1203, 'Album Art top, Text bottom');
+			panel.m.AppendMenuItem(MF_STRING, 1204, 'Album Art left, Text right');
+			panel.m.CheckMenuRadioItem(1203, 1204, this.properties.layout.value + 1203);
 			panel.m.AppendMenuSeparator();
 		}
 
-		if (this.properties.layout.value != 1) {
+		if (this.mode == TextDisplay.Mode.TextOnly || this.properties.layout.value == 1) {
 			// s10 used by album art
 			panel.s11.AppendMenuItem(MF_STRING, 1210, 'Left');
 			panel.s11.AppendMenuItem(MF_STRING, 1211, 'Right');
@@ -164,14 +125,11 @@ class TextDisplay {
 			panel.s12.CheckMenuRadioItem(1220, 1222, this.properties.paragraph_align.value + 1220);
 			panel.s12.AppendTo(panel.m, MF_STRING, 'Paragraph alignment');
 
-			if (this.properties.layout.value == 0) {
-				panel.m.AppendMenuItem(MF_STRING, 1230, 'Margin...');
-			}
-
+			panel.m.AppendMenuItem(MF_STRING, 1230, 'Margin...');
 			panel.m.AppendMenuSeparator();
 		}
 
-		if (this.properties.layout.value > 0) {
+		if (this.mode != TextDisplay.Mode.TextOnly) {
 			panel.m.AppendMenuItem(MF_GRAYED, 0, 'Album art options');
 			albumart.rbtn_up(x, y);
 		}
@@ -191,28 +149,11 @@ class TextDisplay {
 		case 1201:
 			this.properties.per_second.toggle();
 			break;
+		case 1203:
 		case 1204:
-		case 1205:
-		case 1206:
-			this.properties.layout.value = idx - 1204;
+			this.properties.layout.value = idx - 1203;
 			this.refresh(true);
 			TT('');
-			break;
-		case 1207:
-			this.properties.albumart.toggle();
-
-			if (this.properties.albumart.enabled) {
-				panel.custom_background = false;
-				albumart.refresh();
-			} else {
-				panel.custom_background = true;
-			}
-
-			this.refresh(true);
-			break;
-		case 1208:
-			this.properties.albumart_blur.toggle();
-			albumart.refresh();
 			break;
 		case 1210:
 		case 1211:
@@ -236,7 +177,7 @@ class TextDisplay {
 
 			break;
 		default:
-			albumart.rbtn_up_done(idx);
+			albumart?.rbtn_up_done(idx);
 			break;
 		}
 
@@ -247,8 +188,7 @@ class TextDisplay {
 		this.text_height = 0;
 		const margin = Scale(12);
 
-		switch (this.properties.layout.value) {
-		case 0: // text only
+		if (this.mode == TextDisplay.Mode.TextOnly) {
 			let margin_property = Scale(this.properties.margin.value);
 
 			this.x = margin_property;
@@ -259,52 +199,54 @@ class TextDisplay {
 			if (this.text_layout) {
 				this.text_height = this.text_layout.CalcTextHeight(this.w);
 			}
-			break;
-		case 1: // album art top, text bottom
-			const width = panel.w - (margin * 2);
+		} else {
+			switch (this.properties.layout.value) {
+			case 0: // album art top, text bottom
+				const width = panel.w - (margin * 2);
 
-			if (this.text_layout) {
-				this.text_height = this.text_layout.CalcTextHeight(width);
-			}
-
-			const text_height = Math.min(this.text_height + margin, panel.h / 2);
-
-			albumart.x = margin;
-			albumart.y = margin;
-			albumart.w = width;
-			albumart.h = panel.h - text_height - (margin * 2);
-
-			this.x = margin;
-			this.y = panel.h - text_height;
-			this.w = width;
-			this.h = text_height - margin;
-
-			if (this.buttons) {
-				let offset = 0;
-
-				if (typeof bs === 'number') {
-					offset = bs + Scale(16);
+				if (this.text_layout) {
+					this.text_height = this.text_layout.CalcTextHeight(width);
 				}
 
-				albumart.h -= offset;
-				this.y -= offset;
-			}
-			break;
-		case 2: // album art left, text right
-			albumart.x = margin;
-			albumart.y = margin;
-			albumart.w = (panel.w / 2) - margin;
-			albumart.h = panel.h - (margin * 2);
+				const text_height = Math.min(this.text_height + margin, panel.h / 2);
 
-			this.x = (margin * 2) + albumart.w;
-			this.y = margin;
-			this.w = albumart.w - margin;
-			this.h = panel.h - (margin * 2);
+				albumart.x = margin;
+				albumart.y = margin;
+				albumart.w = width;
+				albumart.h = panel.h - text_height - (margin * 2);
 
-			if (this.text_layout) {
-				this.text_height = this.text_layout.CalcTextHeight(this.w);
+				this.x = margin;
+				this.y = panel.h - text_height;
+				this.w = width;
+				this.h = text_height - margin;
+
+				if (this.mode == TextDisplay.Mode.TextAlbumArtButtons) {
+					let offset = 0;
+
+					if (typeof bs === 'number') {
+						offset = bs + Scale(16);
+					}
+
+					albumart.h -= offset;
+					this.y -= offset;
+				}
+				break;
+			case 1: // album art left, text right
+				albumart.x = margin;
+				albumart.y = margin;
+				albumart.w = (panel.w / 2) - margin;
+				albumart.h = panel.h - (margin * 2);
+
+				this.x = (margin * 2) + albumart.w;
+				this.y = margin;
+				this.w = albumart.w - margin;
+				this.h = panel.h - (margin * 2);
+
+				if (this.text_layout) {
+					this.text_height = this.text_layout.CalcTextHeight(this.w);
+				}
+				break;
 			}
-			break;
 		}
 
 		if (this.text_height < this.h)

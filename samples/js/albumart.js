@@ -35,15 +35,6 @@ class AlbumArt {
 		};
 	}
 
-	want_blur () {
-		if (this.is_text_display_panel) {
-			let properties = panel.display_objects[0].properties;
-			return properties.albumart.enabled && properties.albumart_blur.enabled;
-		}
-
-		return false;
-	}
-
 	containsXY (x, y) {
 		return x > this.x && x < this.x + this.w && y > this.y && y < this.y + this.h;
 	}
@@ -131,10 +122,14 @@ class AlbumArt {
 	}
 
 	paint (gr) {
-		if (!this.bitmap.normal)
-			return;
+		if (this.is_text_display_panel) {
+			DrawImage(gr, this.bitmap.blur, 0, 0, panel.w, panel.h, fit.crop);
+			DrawOverlay(gr, 0, 0, panel.w, panel.h, 120);
 
-		DrawImage(gr, this.bitmap.normal, this.x, this.y, this.w, this.h, this.properties.fit.value);
+			DrawImage(gr, this.bitmap.normal, this.x, this.y, this.w, this.h, this.properties.fit.value, 1.0, RGB(150, 150, 150));
+		} else {
+			DrawImage(gr, this.bitmap.normal, this.x, this.y, this.w, this.h, this.properties.fit.value);
+		}
 	}
 
 	rbtn_up (x, y) {
@@ -266,7 +261,7 @@ class AlbumArt {
 
 			this.bitmap.normal = img.CreateBitmap();
 
-			if (this.want_blur()) {
+			if (this.is_text_display_panel) {
 				img.StackBlur(120);
 				this.bitmap.blur = img.CreateBitmap();
 			}

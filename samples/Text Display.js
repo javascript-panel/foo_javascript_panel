@@ -3,18 +3,15 @@
 window.DefineScript('Text Display', { author : 'marc2003', features : { grab_focus : true }});
 include('helpers');
 include('panel');
-include('albumart');
 include('text_display');
 
 let panel = new Panel({ custom_background : true });
-let text = new TextDisplay(LM, 0, 0, 0);
-let albumart = new AlbumArt();
+let text = new TextDisplay(TextDisplay.Mode.TextOnly);
 
 refresh();
 
 function refresh() {
 	panel.item_focus_change();
-	albumart.refresh();
 	text.refresh();
 }
 
@@ -39,24 +36,7 @@ function on_metadb_changed(handles, fromhook) {
 	if (!panel.metadb_changed(handles))
 		return;
 
-	if (!fromhook) {
-		albumart.refresh();
-	}
-
 	text.refresh();
-}
-
-function on_mouse_lbtn_dblclk(x, y) {
-	if (text.properties.layout.value > 0) {
-		albumart.lbtn_dblclk(x, y);
-	}
-}
-
-function on_mouse_move(x, y) {
-	if (text.properties.layout.value > 0 && albumart.move(x, y))
-		return;
-
-	text.move(x, y);
 }
 
 function on_mouse_rbtn_up(x, y) {
@@ -64,9 +44,6 @@ function on_mouse_rbtn_up(x, y) {
 }
 
 function on_mouse_wheel(s) {
-	if (albumart.wheel(s))
-		return;
-
 	text.wheel(s);
 }
 
@@ -120,10 +97,4 @@ function on_playlists_changed() {
 function on_size() {
 	panel.size();
 	text.size();
-}
-
-function on_stream_album_art_change() {
-	if (text.properties.albumart.enabled || text.properties.layout.value > 0) {
-		albumart.refresh();
-	}
 }

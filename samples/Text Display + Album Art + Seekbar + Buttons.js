@@ -8,7 +8,7 @@ include('text_display');
 include('seekbar');
 
 let panel = new Panel();
-let text = new TextDisplay(LM, 0, 0, 0, true);
+let text = new TextDisplay(TextDisplay.Mode.TextAlbumArtButtons);
 let albumart = new AlbumArt();
 let seekbar = new Seekbar();
 
@@ -99,10 +99,8 @@ function on_mouse_move(x, y) {
 		return;
 	else if (seekbar.move(x, y))
 		return;
-	else if (buttons.move(x, y))
-		return;
 
-	text.move(x, y);
+	buttons.move(x, y);
 }
 
 function on_mouse_rbtn_up(x, y) {
@@ -125,6 +123,7 @@ function on_mouse_wheel(s) {
 
 function on_paint(gr) {
 	panel.paint(gr);
+	albumart.paint(gr);
 	text.paint(gr);
 	buttons.paint(gr);
 
