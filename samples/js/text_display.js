@@ -124,12 +124,12 @@ class TextDisplay {
 			panel.s12.AppendMenuItem(MF_STRING, 1222, 'Centre');
 			panel.s12.CheckMenuRadioItem(1220, 1222, this.properties.paragraph_align.value + 1220);
 			panel.s12.AppendTo(panel.m, MF_STRING, 'Paragraph alignment');
-
-			panel.m.AppendMenuItem(MF_STRING, 1230, 'Margin...');
-			panel.m.AppendMenuSeparator();
 		}
 
-		if (this.mode != TextDisplay.Mode.TextOnly) {
+		if (this.mode == TextDisplay.Mode.TextOnly) {
+			panel.m.AppendMenuItem(MF_STRING, 1230, 'Margin...');
+			panel.m.AppendMenuSeparator();
+		} else {
 			panel.m.AppendMenuItem(MF_GRAYED, 0, 'Album art options');
 			albumart.rbtn_up(x, y);
 		}
@@ -168,7 +168,7 @@ class TextDisplay {
 			this.refresh(true);
 			break;
 		case 1230:
-			let margin = parseInt(InputBox('Enter a margin here. It will be ignored if Album Art is enabled.', this.properties.margin.value));
+			const margin = parseInt(InputBox('Enter a margin here. It will be ignored if Album Art is enabled.', this.properties.margin.value));
 
 			if (!isNaN(margin) && margin != this.properties.margin.value) {
 				this.properties.margin.value = margin;
@@ -186,10 +186,9 @@ class TextDisplay {
 
 	size () {
 		this.text_height = 0;
-		const margin = Scale(12);
 
 		if (this.mode == TextDisplay.Mode.TextOnly) {
-			let margin_property = Scale(this.properties.margin.value);
+			const margin_property = Scale(this.properties.margin.value);
 
 			this.x = margin_property;
 			this.y = margin_property;
@@ -200,6 +199,8 @@ class TextDisplay {
 				this.text_height = this.text_layout.CalcTextHeight(this.w);
 			}
 		} else {
+			const margin = Scale(12);
+
 			switch (this.properties.layout.value) {
 			case 0: // album art top, text bottom
 				const width = panel.w - (margin * 2);
@@ -221,11 +222,7 @@ class TextDisplay {
 				this.h = text_height - margin;
 
 				if (this.mode == TextDisplay.Mode.TextAlbumArtButtons) {
-					let offset = 0;
-
-					if (typeof bs === 'number') {
-						offset = bs + Scale(16);
-					}
+					const offset = bs + Scale(16);
 
 					albumart.h -= offset;
 					this.y -= offset;
@@ -253,7 +250,6 @@ class TextDisplay {
 			this.offset = 0;
 		else if (this.offset < this.h - this.text_height)
 			this.offset = this.h - this.text_height;
-
 	}
 
 	wheel (s) {
