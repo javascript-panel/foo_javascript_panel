@@ -177,7 +177,7 @@ class TextDisplay {
 
 			break;
 		default:
-			albumart?.rbtn_up_done(idx);
+			albumart.rbtn_up_done(idx);
 			break;
 		}
 
