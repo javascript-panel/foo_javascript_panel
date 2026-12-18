@@ -173,9 +173,9 @@ class TextDisplay {
 			this.refresh(true);
 			break;
 		case 1230:
-			const margin = parseInt(InputBox('Enter a margin here. It will be ignored if Album Art is enabled.', this.properties.margin.value));
+			const margin = InputBoxNum('Enter a margin here.\r\n\r\nValid values 0-100.', this.properties.margin.value, 0, 100);
 
-			if (!isNaN(margin) && margin != this.properties.margin.value) {
+			if (margin != this.properties.margin.value) {
 				this.properties.margin.value = margin;
 				this.size();
 			}

@@ -280,6 +280,15 @@ const InputBox = (prompt, default_value) => {
 	}
 }
 
+const InputBoxNum = (prompt, default_value, min, max) => {
+	const tmp = parseInt(InputBox(prompt, default_value));
+
+	if (isNaN(tmp))
+		return default_value;
+	else
+		return Clamp(tmp, min, max);
+}
+
 const IsUUID = value => {
 	const re = /^[0-9a-f]{8}-[0-9a-f]{4}-[345][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 	return re.test(value);
