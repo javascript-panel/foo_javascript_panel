@@ -9,7 +9,7 @@ class ImageBase {
 		this.h = 0;
 		this.mx = 0;
 		this.my = 0;
-		this.artists = new Map();
+		this.id_artist_map = new Map();
 		this.history = new Set();
 		this.limits = [1, 3, 5, 10, 15, 20];
 		this.exts = ['webp', 'jpg', 'jpeg', 'png', 'gif', 'heif', 'heic', 'avif', 'jxl'];
@@ -30,11 +30,11 @@ class ImageBase {
 
 		const url = 'https://www.last.fm/music/' + encodeURIComponent(this.artist) + '/+images';
 		const task_id = utils.HTTPRequestAsync(GET, url, LastFm.headers);
-		this.artists.set(task_id, this.artist);
+		this.id_artist_map.set(task_id, this.artist);
 	}
 
 	http_request_done (task_id, success, response_text, status, response_headers) {
-		const artist = this.artists.get(task_id);
+		const artist = this.id_artist_map.get(task_id);
 
 		if (!artist)
 			return; // we didn't request this id
