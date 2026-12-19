@@ -9,7 +9,7 @@ class ListenBrainz extends ListBase {
 		this.artist = '';
 		this.mb_id = '';
 		this.filename = '';
-		this.filenames = new Map();
+		this.id_filename_map = new Map();
 		this.ini_file = Paths.data + 'listenbrainz.ini';
 		this.token = utils.ReadINI(this.ini_file, 'ListenBrainz', 'Token');
 	}
@@ -34,7 +34,7 @@ class ListenBrainz extends ListBase {
 		}]);
 
 		const task_id = utils.HTTPRequestAsync(POST, 'https://labs.api.listenbrainz.org/similar-artists/json', headers, data);
-		this.filenames.set(task_id, this.filename);
+		this.id_filename_map.set(task_id, this.filename);
 	}
 
 	header_text () {
@@ -42,7 +42,7 @@ class ListenBrainz extends ListBase {
 	}
 
 	http_request_done (task_id, success, response_text) {
-		const f = this.filenames.get(task_id);
+		const f = this.id_filename_map.get(task_id);
 
 		if (!f)
 			return;
