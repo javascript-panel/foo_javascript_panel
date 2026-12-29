@@ -349,7 +349,7 @@ const StringToArray = (str, sep) => {
 	if (typeof str != 'string' || typeof sep != 'string')
 		return [];
 
-	return str.split(sep).map(item => { return item.trim(); }).filter(item => { return !item.empty(); });
+	return str.split(sep).map(item => item.trim()).filter(item => !item.empty());
 }
 
 const TT = value => {
