@@ -281,8 +281,9 @@ class MusicBrainz extends ListBase {
 
 				if (utils.IsFile(this.filename)) {
 					const url = 'https://musicbrainz.org/artist/' + this.mb_id;
+					const data = _.get(JsonParseFile(this.filename), 'relations', []);
 
-					this.data = _(_.get(JsonParseFile(this.filename), 'relations', []))
+					this.data = _(data)
 						.map(item => {
 							const url = decodeURIComponent(item.url.resource);
 							return {

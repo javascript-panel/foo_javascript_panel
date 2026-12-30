@@ -416,16 +416,16 @@ class LastFmInfo extends ListBase {
 			this.filename = ArtistFolder(this.artist) + 'lastfm.' + this.artist_methods[this.properties.artist_method.value].method + '.json';
 			if (utils.IsFile(this.filename)) {
 				const obj = JsonParseFile(this.filename);
+				const data = _.get(obj, this.artist_methods[this.properties.artist_method.value].json, []);
 
-				this.data = _(_.get(obj, this.artist_methods[this.properties.artist_method.value].json, []))
-					.map(function (item) {
+				this.data = data
+					.map(item => {
 						return {
 							name : item.name,
 							width : item.name.calc_width(panel.fonts.normal),
 							url : item.url
 						};
-					}, this)
-					.value();
+					});
 
 				if (FileExpired(this.filename, ONE_WEEK)) {
 					this.get();
@@ -446,23 +446,28 @@ class LastFmInfo extends ListBase {
 				if (utils.IsFile(this.filename)) {
 					const obj = JsonParseFile(this.filename);
 					const data = _.get(obj, this.chart_methods[this.properties.charts_method.value].json, []);
+					let rank = 1;
 
 					for (let i = 0; i < data.length; i++) {
+						const item = data[i];
 						let name;
 
 						if (this.properties.charts_method.value == 0) {
-							name = data[i].name;
+							name = item.name;
 						} else {
-							name = data[i].artist.name + ' - ' + data[i].name;
+							name = item.artist.name + ' - ' + item.name;
 						}
 
-						this.data[i] = {
+						if (i > 0 && item.playcount != _.last(this.data).playcount)
+							rank = i + 1;
+
+						this.data.push({
 							name : name,
 							width : name.calc_width(panel.fonts.normal),
-							url : data[i].url,
-							playcount : data[i].playcount,
-							rank : i > 0 && data[i].playcount == data[i - 1].playcount ? this.data[i - 1].rank : i + 1
-						};
+							url : item.url,
+							playcount : item.playcount,
+							rank : rank
+						});
 					}
 
 					if (FileExpired(this.filename, ONE_WEEK)) {
@@ -476,10 +481,11 @@ class LastFmInfo extends ListBase {
 
 				if (utils.IsFile(this.filename)) {
 					const obj = JsonParseFile(this.filename);
+					const data = _.get(obj, 'recenttracks.track', []);
 
-					this.data = _(_.get(obj, 'recenttracks.track', []))
+					this.data = _(data)
 						.filter('date')
-						.map(function (item) {
+						.map(item => {
 							const name = item.artist['#text'] + ' - ' + item.name;
 
 							return {
