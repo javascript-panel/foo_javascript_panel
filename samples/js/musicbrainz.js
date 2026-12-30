@@ -292,9 +292,7 @@ class MusicBrainz extends ListBase {
 								width : url.calc_width(panel.fonts.normal)
 							};
 						})
-						.sortBy(item => {
-							return item.name.split('//')[1].replace('www.', '');
-						})
+						.sortBy(item => item.name.split('//')[1].replace('www.', ''))
 						.value();
 
 					this.data.unshift({
