@@ -428,26 +428,24 @@ class Thumbs extends ImageBase {
 		panel.s14.AppendTo(panel.m, MF_STRING, 'Main image maximum size');
 		panel.m.AppendMenuSeparator();
 
-		if (panel.text_objects.length == 0 && panel.list_objects.length == 0) {
-			this.modes.forEach((item, i) => {
-				panel.s11.AppendMenuItem(MF_STRING, i + 1050, _.capitalize(item));
-			});
+		this.modes.forEach((item, i) => {
+			panel.s11.AppendMenuItem(MF_STRING, i + 1050, _.capitalize(item));
+		});
 
-			panel.s11.CheckMenuRadioItem(1050, 1055, this.properties.mode.value + 1050);
-			panel.s11.AppendMenuSeparator();
+		panel.s11.CheckMenuRadioItem(1050, 1055, this.properties.mode.value + 1050);
+		panel.s11.AppendMenuSeparator();
 
-			const flag = EnableMenuIf(this.properties.mode.value != 5);
+		const flag = EnableMenuIf(this.properties.mode.value != 5);
 
-			this.pxs.forEach(item => {
-				panel.s11.AppendMenuItem(flag, item + 1000, item + 'px');
-			});
+		this.pxs.forEach(item => {
+			panel.s11.AppendMenuItem(flag, item + 1000, item + 'px');
+		});
 
-			panel.s11.CheckMenuRadioItem(_.first(this.pxs) + 1000, _.last(this.pxs) + 1000, this.properties.px.value + 1000);
-			panel.s11.AppendMenuSeparator();
-			panel.s11.AppendMenuItem(GetMenuFlags(this.properties.mode.value != 5, this.properties.circular.enabled), 1399, 'Circular');
-			panel.s11.AppendTo(panel.m, MF_STRING, 'Thumbs');
-			panel.m.AppendMenuSeparator();
-		}
+		panel.s11.CheckMenuRadioItem(_.first(this.pxs) + 1000, _.last(this.pxs) + 1000, this.properties.px.value + 1000);
+		panel.s11.AppendMenuSeparator();
+		panel.s11.AppendMenuItem(GetMenuFlags(this.properties.mode.value != 5, this.properties.circular.enabled), 1399, 'Circular');
+		panel.s11.AppendTo(panel.m, MF_STRING, 'Thumbs');
+		panel.m.AppendMenuSeparator();
 
 		panel.s12.AppendMenuItem(MF_STRING, 1400, 'Off');
 		panel.s12.AppendMenuItem(MF_STRING, 1405, '5 seconds');
