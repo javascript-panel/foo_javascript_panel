@@ -179,6 +179,7 @@ class ListenBrainz extends ListBase {
 		this.count = 0;
 		this.data = [];
 		this.artist = '';
+		this.filename = '';
 		this.refresh();
 	}
 

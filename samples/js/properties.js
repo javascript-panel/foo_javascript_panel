@@ -285,6 +285,7 @@ class Properties extends ListBase {
 		if (panel.metadb) {
 			this.update();
 		} else {
+			this.filename = '';
 			this.count = 0;
 			this.data = [];
 			window.Repaint();
